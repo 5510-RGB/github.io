@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mehmet Polat Maç — CV / Resume</title>
+    <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #e2e8f0;
+            --bg: #f8fafc;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+        .toolbar {
+            max-width: 850px;
+            margin: 0 auto 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #0b1120;
+            color: #fff;
+            padding: 0.75rem 1.25rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .toolbar-actions { display: flex; gap: 0.75rem; align-items: center; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+            transition: all 0.2s;
+        }
+        .btn-primary { background: #3b82f6; color: #fff; }
+        .btn-primary:hover { background: #2563eb; }
+        .btn-outline { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+        .btn-outline:hover { background: rgba(255,255,255,0.2); }
+        .page {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+        header {
+            border-bottom: 2px solid var(--text);
+            padding-bottom: 1.25rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; }
+        .subtitle { color: var(--primary); font-weight: 600; font-size: 1.05rem; margin-top: 0.25rem; }
+        .contact-list {
+            list-style: none;
+            font-size: 0.85rem;
+            color: var(--muted);
+            text-align: right;
+        }
+        .contact-list li { margin-bottom: 0.25rem; }
+        .contact-list a { color: var(--muted); text-decoration: none; }
+        section { margin-bottom: 1.5rem; }
+        h2 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--primary);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.35rem;
+            margin-bottom: 0.85rem;
+        }
+        .summary { font-size: 0.92rem; color: #334155; }
+        .item { margin-bottom: 1rem; }
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .item-meta { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+        .item-sub { font-size: 0.85rem; color: var(--primary); font-weight: 500; margin-bottom: 0.25rem; }
+        .item-desc { font-size: 0.88rem; color: #334155; padding-left: 1rem; }
+        .item-desc li { margin-bottom: 0.2rem; }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+        .skill-box h3 { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; }
+        .skill-box p { font-size: 0.84rem; color: var(--muted); }
+        @media print {
+            body { background: #fff; padding: 0; }
+            .toolbar { display: none !important; }
+            .page { box-shadow: none; padding: 0; max-width: 100%; }
+        }
+        @media (max-width: 640px) {
+            .page { padding: 1.5rem; }
+            .contact-list { text-align: left; }
+            .skills-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="toolbar">
+        <a href="index.html" class="btn btn-outline">
+            <i class="fas fa-arrow-left"></i> <span data-i18n="back">Portfolyoya Dön</span>
+        </a>
+        <div class="toolbar-actions">
+            <button id="lang-btn" class="btn btn-outline" onclick="toggleLang()">TR | EN</button>
+            <button class="btn btn-primary" onclick="window.print()">
+                <i class="fas fa-file-pdf"></i> <span data-i18n="print">PDF Olarak İndir / Yazdır</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="page">
+        <header>
+            <div style="display:flex;align-items:center;gap:1.1rem;">
+                <img src="avatar.jpg" alt="Mehmet Polat Maç" style="width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid #2563eb;" />
+                <div>
+                    <h1>Mehmet Polat Maç</h1>
+                    <div class="subtitle" data-i18n="role">Yazılım Mühendisliği Öğrencisi | Full-Stack & Yapay Zeka Geliştirici</div>
+                </div>
+            </div>
+            <ul class="contact-list">
+                <li><i class="fas fa-envelope"></i> <a href="mailto:mehmetpolatmac@gmail.com">mehmetpolatmac@gmail.com</a></li>
+                <li><i class="fab fa-github"></i> <a href="https://github.com/5510-RGB" target="_blank">github.com/5510-RGB</a></li>
+                <li><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/mehmet-polat-ma%C3%A7-a01462332/" target="_blank">linkedin.com/in/mehmet-polat-maç</a></li>
+                <li><i class="fas fa-location-dot"></i> <span data-i18n="loc">Elazığ / Türkiye</span></li>
+            </ul>
+        </header>
+
+        <section>
+            <h2 data-i18n="sec_summary">Profesyonel Özet</h2>
+            <p class="summary" data-i18n="summary_text">
+                Fırat Üniversitesi Yazılım Mühendisliği öğrencisi. Fikirden ürüne uçtan uca ölçeklenebilir backend servisleri (NestJS, Prisma, PostgreSQL), modern mobil uygulamalar (React Native / Expo) ve yapay zeka destekli akıllı çözümler geliştirmeye odaklanmaktadır. Modern yazılım mühendisliği prensipleriyle gerçek dünya problemlerine yüksek performanslı çözümler üretmektedir.
+            </p>
+        </section>
+
+        <section>
+            <h2 data-i18n="sec_edu">Eğitim</h2>
+            <div class="item">
+                <div class="item-header">
+                    <span data-i18n="edu_uni">Fırat Üniversitesi — Teknoloji / Mühendislik Fakültesi</span>
+                    <span class="item-meta" data-i18n="edu_date">Devam Ediyor</span>
+                </div>
+                <div class="item-sub" data-i18n="edu_deg">Yazılım Mühendisliği Lisans Programı</div>
+                <ul class="item-desc">
+                    <li data-i18n="edu_b1">Nesne Yönelimli Programlama (OOP), Veri Yapıları ve Algoritmalar, Veritabanı Yönetim Sistemleri ve Yazılım Mimarisi.</li>
+                    <li data-i18n="edu_b2">Yapay zeka tabanlı gerçek zamanlı risk analizi (PhishGuard AI) ve mobil/bulut mimarileri üzerine akademik ve uygulamalı proje çalışmaları.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2 data-i18n="sec_projects">Öne Çıkan Projeler & Vaka Analizleri</h2>
+
+            <div class="item">
+                <div class="item-header">
+                    <span>Clozy — AI Gardırop ve Kombin Asistanı</span>
+                    <span class="item-meta">Expo (React Native) • NestJS • Prisma • Google Cloud Vision API</span>
+                </div>
+                <ul class="item-desc">
+                    <li data-i18n="p1_b1">Kullanıcıların kıyafetlerini fotoğraflayarak dijital gardıroplarına eklediği, Google Cloud Vision API ile otomatik renk, kategori ve desen etiketlemesi yapan mobil platform.</li>
+                    <li data-i18n="p1_b2">NestJS ve Prisma ORM tabanlı modüler REST API mimarisi; hava durumu ve kullanıcı tercihlerine göre yapay zeka destekli günlük kombin öneri motoru.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <span>PhishGuard AI — Gerçek Zamanlı Oltalama Tespiti & Risk Analizi</span>
+                    <span class="item-meta">Python • Machine Learning • NLP • Akademik Araştırma & Bildiri</span>
+                </div>
+                <ul class="item-desc">
+                    <li data-i18n="p2_b1">Şüpheli URL, alan adı ve e-posta içeriklerini gerçek zamanlı tarayarak oltalama (phishing) saldırılarını yüksek doğrulukla tespit eden yapay zeka güvenlik sistemi.</li>
+                    <li data-i18n="p2_b2">Akademik bildiri/araştırma projesi kapsamında öznitelik çıkarımı (feature extraction), risk skorlama modeli ve anlık tehdit analizi arayüzü geliştirildi.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <span>FinTrack AI — Akıllı Finans ve Veri Görselleştirme Platformu</span>
+                    <span class="item-meta">JavaScript • Python • Supabase • Veri Görselleştirme</span>
+                </div>
+                <ul class="item-desc">
+                    <li data-i18n="p3_b1">Kişisel ve kurumsal gelir-gider akışlarını interaktif grafiklerle görselleştiren, yapay zeka destekli bütçe tahmini ve anomali tespiti sunan analitik uygulama.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <span>Urfa-Link — Bölgesel Dijital Ağ ve Full-Stack Platform</span>
+                    <span class="item-meta">Full-Stack Web & Mobil • PostgreSQL • REST API</span>
+                </div>
+                <ul class="item-desc">
+                    <li data-i18n="p4_b1">Hızlı içerik paylaşımı, konum tabanlı rehberlik ve topluluk etkileşimi için geliştirilmiş yüksek performanslı full-stack web ve mobil uygulama.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2 data-i18n="sec_skills">Teknik Yetenek Matrisi</h2>
+            <div class="skills-grid">
+                <div class="skill-box">
+                    <h3 data-i18n="sk_1">Backend & Veritabanı</h3>
+                    <p>NestJS, Prisma ORM, PostgreSQL, Supabase, RESTful API, Node.js, SQL Server</p>
+                </div>
+                <div class="skill-box">
+                    <h3 data-i18n="sk_2">Mobil & Frontend</h3>
+                    <p>React Native (Expo), JavaScript (ES6+), TypeScript, HTML5, CSS3, Tailwind CSS</p>
+                </div>
+                <div class="skill-box">
+                    <h3 data-i18n="sk_3">Masaüstü, AI & Sistem</h3>
+                    <p>C#, .NET, Java, Python, Google Cloud Vision API, Docker, Linux, Git & GitHub</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const dict = {
+            tr: {
+                back: "Portfolyoya Dön",
+                print: "PDF Olarak İndir / Yazdır",
+                role: "Yazılım Mühendisliği Öğrencisi | Full-Stack & Yapay Zeka Geliştirici",
+                loc: "Elazığ / Türkiye",
+                sec_summary: "Profesyonel Özet",
+                summary_text: "Fırat Üniversitesi Yazılım Mühendisliği öğrencisi. Fikirden ürüne uçtan uca ölçeklenebilir backend servisleri (NestJS, Prisma, PostgreSQL), modern mobil uygulamalar (React Native / Expo) ve yapay zeka destekli akıllı çözümler geliştirmeye odaklanmaktadır. Modern yazılım mühendisliği prensipleriyle gerçek dünya problemlerine yüksek performanslı çözümler üretmektedir.",
+                sec_edu: "Eğitim",
+                edu_uni: "Fırat Üniversitesi — Teknoloji / Mühendislik Fakültesi",
+                edu_date: "Devam Ediyor",
+                edu_deg: "Yazılım Mühendisliği Lisans Programı",
+                edu_b1: "Nesne Yönelimli Programlama (OOP), Veri Yapıları ve Algoritmalar, Veritabanı Yönetim Sistemleri ve Yazılım Mimarisi.",
+                edu_b2: "Yapay zeka tabanlı gerçek zamanlı risk analizi (PhishGuard AI) ve mobil/bulut mimarileri üzerine akademik ve uygulamalı proje çalışmaları.",
+                sec_projects: "Öne Çıkan Projeler & Vaka Analizleri",
+                p1_b1: "Kullanıcıların kıyafetlerini fotoğraflayarak dijital gardıroplarına eklediği, Google Cloud Vision API ile otomatik renk, kategori ve desen etiketlemesi yapan mobil platform.",
+                p1_b2: "NestJS ve Prisma ORM tabanlı modüler REST API mimarisi; hava durumu ve kullanıcı tercihlerine göre yapay zeka destekli günlük kombin öneri motoru.",
+                p2_b1: "Şüpheli URL, alan adı ve e-posta içeriklerini gerçek zamanlı tarayarak oltalama (phishing) saldırılarını yüksek doğrulukla tespit eden yapay zeka güvenlik sistemi.",
+                p2_b2: "Akademik bildiri/araştırma projesi kapsamında öznitelik çıkarımı (feature extraction), risk skorlama modeli ve anlık tehdit analizi arayüzü geliştirildi.",
+                p3_b1: "Kişisel ve kurumsal gelir-gider akışlarını interaktif grafiklerle görselleştiren, yapay zeka destekli bütçe tahmini ve anomali tespiti sunan analitik uygulama.",
+                p4_b1: "Hızlı içerik paylaşımı, konum tabanlı rehberlik ve topluluk etkileşimi için geliştirilmiş yüksek performanslı full-stack web ve mobil uygulama.",
+                sec_skills: "Teknik Yetenek Matrisi",
+                sk_1: "Backend & Veritabanı",
+                sk_2: "Mobil & Frontend",
+                sk_3: "Masaüstü, AI & Sistem"
+            },
+            en: {
+                back: "Back to Portfolio",
+                print: "Download PDF / Print",
+                role: "Software Engineering Student | Full-Stack & AI Developer",
+                loc: "Elazig / Turkey",
+                sec_summary: "Professional Summary",
+                summary_text: "Software Engineering student at Firat University. Focused on building scalable backend services (NestJS, Prisma, PostgreSQL), cross-platform mobile apps (React Native / Expo), and AI-driven intelligent products from concept to production.",
+                sec_edu: "Education",
+                edu_uni: "Firat University — Faculty of Engineering / Technology",
+                edu_date: "Present",
+                edu_deg: "B.Sc. in Software Engineering",
+                edu_b1: "Coursework: Object-Oriented Programming (OOP), Data Structures & Algorithms, Database Management Systems, Software Architecture.",
+                edu_b2: "Academic and practical research on AI-powered real-time risk analysis (PhishGuard AI) and cloud-native mobile systems.",
+                sec_projects: "Featured Projects & Case Studies",
+                p1_b1: "AI-powered mobile wardrobe assistant built with Expo (React Native), enabling automatic clothing recognition, color, and category tagging via Google Cloud Vision API.",
+                p1_b2: "Engineered a modular NestJS & Prisma ORM backend with an intelligent outfit recommendation engine tailored to weather and user style.",
+                p2_b1: "Real-time phishing detection and risk analysis system scanning suspicious URLs, domains, and payloads using Machine Learning.",
+                p2_b2: "Developed feature extraction pipelines, risk scoring models, and an interactive threat analysis dashboard as part of an academic research paper.",
+                p3_b1: "Full-stack financial analytics platform featuring interactive data visualizations, AI-powered budget forecasting, and anomaly detection.",
+                p4_b1: "High-performance full-stack web and mobile application designed for regional digital networking, location-based discovery, and community engagement.",
+                sec_skills: "Technical Skill Matrix",
+                sk_1: "Backend & Database",
+                sk_2: "Mobile & Frontend",
+                sk_3: "Desktop, AI & Systems"
+            }
+        };
+
+        let curLang = localStorage.getItem('polat_lang') || 'tr';
+        function applyLang() {
+            document.documentElement.lang = curLang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (dict[curLang][k]) el.textContent = dict[curLang][k];
+            });
+        }
+        function toggleLang() {
+            curLang = curLang === 'tr' ? 'en' : 'tr';
+            localStorage.setItem('polat_lang', curLang);
+            applyLang();
+        }
+        applyLang();
+
+        if (new URLSearchParams(window.location.search).get('print') === '1') {
+            window.addEventListener('load', () => setTimeout(() => window.print(), 350));
+        }
+    </script>
+</body>
+</html>
