@@ -1,1 +1,7 @@
-.vercel
+.DS_Store
+.vs/
+bin/
+obj/
+publish/
+node_modules/
+*.log

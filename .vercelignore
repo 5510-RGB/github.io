@@ -1,16 +1,3 @@
-# Exclude server-side and build artifacts; deploy only static assets
-bin/
-obj/
-.vs/
-Properties/
-Controllers/
-Models/
-Views/
-publish/
-*.csproj
-*.sln
-Program.cs
-appsettings*.json
+.git
+.DS_Store
 README.md
-docs/
-templates/
