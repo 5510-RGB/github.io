@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark scroll-smooth">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Mehmet Polat Maç — Fırat Üniversitesi Yazılım Mühendisliği. Full-Stack, Mobil (React Native/Expo, NestJS) ve Yapay Zeka (PhishGuard AI, Clozy) Geliştirici Portfolyosu." />
+    <meta name="theme-color" content="#0B1120" />
+    <title>Mehmet Polat Maç | Software Engineer & AI Developer</title>
+    <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="avatar.jpg" />
+
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#0B1120',
+                            900: '#0F172A',
+                            800: '#1E293B',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Initial Theme Setup (Default Dark #0B1120) -->
+    <script>
+        (function() {
+            try {
+                const savedTheme = localStorage.getItem('polat_theme') || 'dark';
+                if (savedTheme === 'light') {
+                    document.documentElement.classList.remove('dark');
+                } else {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+
+    <style>
+        /* Custom Bento & Micro-animations */
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .bento-card {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .bento-card:hover {
+            transform: translateY(-4px);
+        }
+        .dark .bento-card {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(51, 65, 85, 0.65);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+        .dark .bento-card:hover {
+            border-color: rgba(59, 130, 246, 0.55);
+            box-shadow: 0 20px 40px -15px rgba(37, 99, 235, 0.2);
+        }
+        html:not(.dark) .bento-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05);
+        }
+        html:not(.dark) .bento-card:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 20px 35px -10px rgba(37, 99, 235, 0.12);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle Background Grid */
+        .bg-grid-pattern {
+            background-size: 36px 36px;
+            background-image: 
+                linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0B1120; }
+        ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3B82F6; }
+
+        /* Command Palette Modal transition */
+        #cmd-modal {
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+        }
+        #cmd-modal.hidden-modal {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        #cmd-modal.active-modal {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 antialiased selection:bg-blue-600 selection:text-white bg-grid-pattern min-h-screen flex flex-col">
+
+    <!-- Ambient Glow Effects -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-blue-600/15 dark:bg-blue-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -right-40 w-96 h-96 bg-cyan-500/10 dark:bg-indigo-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-emerald-500/10 dark:bg-blue-600/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/75 dark:bg-[#0B1120]/80 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Brand -->
+            <a href="#top" class="flex items-center gap-3 group">
+                <div class="relative w-10 h-10 rounded-full p-0.5 bg-gradient-to-br from-blue-500 via-cyan-400 to-indigo-500 shadow-lg shadow-blue-500/25 group-hover:scale-105 transition">
+                    <img src="avatar.jpg" alt="Mehmet Polat Maç" class="w-full h-full object-cover rounded-full" />
+                </div>
+                <div>
+                    <span class="font-bold tracking-tight text-slate-900 dark:text-white block leading-none">Mehmet Polat Maç</span>
+                    <span class="text-xs font-mono text-blue-600 dark:text-blue-400">Software Engineer</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+                <a href="#bento" data-i18n="nav_overview" class="px-3.5 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">Genel Bakış</a>
+                <a href="#projects" data-i18n="nav_projects" class="px-3.5 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">Projeler</a>
+                <a href="#skills" data-i18n="nav_skills" class="px-3.5 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">Yetenek Matrisi</a>
+                <a href="#contact" data-i18n="nav_contact" class="px-3.5 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">İletişim</a>
+            </nav>
+
+            <!-- Action Controls: Cmd+K, Language Toggle (TR | EN), Theme Toggle, CV -->
+            <div class="flex items-center gap-2">
+                <!-- Cmd+K Trigger -->
+                <button onclick="openCmdPalette()" class="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-blue-500/50 transition" title="Komut Paleti (Cmd+K / Ctrl+K)">
+                    <i class="fas fa-terminal text-blue-500"></i>
+                    <span class="hidden sm:inline" data-i18n="nav_cmd">Komutlar</span>
+                    <kbd class="px-1.5 py-0.5 text-[10px] rounded bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700">⌘K</kbd>
+                </button>
+
+                <!-- TR | EN Switcher -->
+                <button id="lang-toggle" onclick="toggleLanguage()" class="px-3 py-1.5 rounded-xl text-xs font-bold tracking-wider bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-blue-500/50 transition flex items-center gap-1" aria-label="Dil Değiştir / Switch Language">
+                    <span id="lang-ind-tr" class="text-blue-600 dark:text-blue-400">TR</span>
+                    <span class="text-slate-400">|</span>
+                    <span id="lang-ind-en" class="text-slate-400">EN</span>
+                </button>
+
+                <!-- Theme Toggle (Dark / Light) -->
+                <button id="theme-toggle" onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-blue-500/50 flex items-center justify-center transition" aria-label="Tema Değiştir">
+                    <i id="theme-icon" class="fas fa-sun text-amber-400"></i>
+                </button>
+
+                <!-- Quick CV Button -->
+                <a href="cv.html?print=1" target="_blank" class="hidden lg:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-600/20 transition">
+                    <i class="fas fa-file-arrow-down"></i>
+                    <span data-i18n="nav_cv">CV İndir</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-20 flex-1">
+
+        <!-- ==========================================
+             1. BENTO GRID (HERO & DASHBOARD)
+             ========================================== -->
+        <section id="bento" class="space-y-6">
+            <!-- Top Status Pill -->
+            <div class="flex flex-wrap items-center justify-between gap-4 reveal">
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-medium">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                    </span>
+                    <span data-i18n="status_badge">Fırat Üniversitesi - Yazılım Mühendisliği | Staj ve Projelere Açık</span>
+                </div>
+                <div class="text-xs font-mono text-slate-500 dark:text-slate-400 hidden sm:flex items-center gap-2">
+                    <i class="fas fa-keyboard text-blue-500"></i>
+                    <span data-i18n="cmd_hint">Hızlı gezinme için <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Cmd + K</kbd> tuşlarına basın</span>
+                </div>
+            </div>
+
+            <!-- Bento Grid Layout (12 Columns on LG) -->
+            <div class="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-5">
+
+                <!-- Box 1: Hero / About Card (Spans 8 cols) -->
+                <div class="bento-card rounded-3xl p-7 sm:p-9 md:col-span-6 lg:col-span-8 flex flex-col justify-between reveal">
+                    <div class="flex flex-col sm:flex-row items-start justify-between gap-6">
+                        <div class="space-y-5 flex-1">
+                            <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-blue-600 dark:text-blue-400">
+                                <i class="fas fa-code-branch"></i>
+                                <span data-i18n="hero_tag">Full-Stack • Mobil • Yapay Zeka</span>
+                            </div>
+                            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                                <span data-i18n="hero_greeting">Merhaba, ben</span>
+                                <span class="bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-500 bg-clip-text text-transparent"> Mehmet Polat Maç</span>
+                            </h1>
+                            <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl" data-i18n="hero_bio">
+                                Fırat Üniversitesi Yazılım Mühendisliği öğrencisiyim. Fikirden ürüne uçtan uca ölçeklenebilir backend servisleri (NestJS, Prisma, PostgreSQL), modern mobil uygulamalar (React Native / Expo) ve yapay zeka destekli akıllı çözümler geliştiriyorum.
+                            </p>
+                        </div>
+
+                        <!-- Developer Workspace Portrait -->
+                        <div class="relative shrink-0 mx-auto sm:mx-0 group">
+                            <div class="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-blue-600 via-cyan-400 to-indigo-500 opacity-50 blur-md group-hover:opacity-80 transition duration-500"></div>
+                            <div class="relative w-36 h-44 sm:w-40 sm:h-48 rounded-2xl overflow-hidden border-2 border-slate-200/80 dark:border-slate-700/80 shadow-2xl">
+                                <img src="profile.jpg" alt="Mehmet Polat Maç" class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-8 mt-6 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <a href="#projects" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-600/25 transition">
+                                <i class="fas fa-layer-group"></i>
+                                <span data-i18n="btn_explore">Vaka Analizlerini İncele</span>
+                            </a>
+                            <a href="cv.html?print=1" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300/80 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-semibold text-sm transition">
+                                <i class="fas fa-file-pdf text-red-500"></i>
+                                <span data-i18n="btn_download_cv">Dinamik PDF CV</span>
+                            </a>
+                            <button onclick="copyEmail()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-blue-500 text-slate-700 dark:text-slate-300 text-sm font-medium transition" title="E-posta Adresini Kopyala">
+                                <i class="far fa-copy text-blue-500"></i>
+                                <span id="copy-email-btn-text" data-i18n="btn_copy_email">E-postayı Kopyala</span>
+                            </button>
+                        </div>
+
+                        <!-- Social Quick Icons -->
+                        <div class="flex items-center gap-2">
+                            <a href="https://github.com/5510-RGB" target="_blank" rel="noopener" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-blue-600 hover:text-white flex items-center justify-center text-slate-600 dark:text-slate-300 transition" title="GitHub (@5510-RGB)">
+                                <i class="fab fa-github text-lg"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/mehmet-polat-ma%C3%A7-a01462332/" target="_blank" rel="noopener" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-blue-600 hover:text-white flex items-center justify-center text-slate-600 dark:text-slate-300 transition" title="LinkedIn">
+                                <i class="fab fa-linkedin-in text-lg"></i>
+                            </a>
+                            <a href="https://youtube.com/@yazilimcigundi" target="_blank" rel="noopener" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-red-600 hover:text-white flex items-center justify-center text-slate-600 dark:text-slate-300 transition" title="YouTube (@yazilimcigundi)">
+                                <i class="fab fa-youtube text-lg"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Box 2: Location & Academic Status Card (Spans 4 cols) -->
+                <div class="bento-card rounded-3xl p-7 md:col-span-3 lg:col-span-4 flex flex-col justify-between reveal">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <span class="text-xs font-mono uppercase tracking-wider text-slate-400" data-i18n="bento_loc_label">Konum & Akademik</span>
+                            <h2 class="text-xl font-bold mt-1" data-i18n="bento_uni_title">Fırat Üniversitesi</h2>
+                            <p class="text-sm text-blue-600 dark:text-blue-400 font-medium" data-i18n="bento_uni_dept">Yazılım Mühendisliği</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-500 text-xl">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                    </div>
+
+                    <!-- Visual Radar / Location Map Indicator -->
+                    <div class="my-5 p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 space-y-3">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                                <i class="fas fa-location-dot text-rose-500"></i> Elazığ / Türkiye
+                            </span>
+                            <span id="local-clock" class="font-mono text-slate-700 dark:text-slate-300 font-semibold">GMT+3</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-slate-500 dark:text-slate-400" data-i18n="bento_status_key">Çalışma Durumu</span>
+                            <span class="font-semibold text-emerald-600 dark:text-emerald-400" data-i18n="bento_status_val">Staj & Projelere Açık</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-slate-500 dark:text-slate-400" data-i18n="bento_focus_key">Odak Alanı</span>
+                            <span class="font-mono text-blue-600 dark:text-blue-400">AI • Mobile • Backend</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                        <span data-i18n="bento_remote">Uzaktan / Hibrit Uyumlu</span>
+                        <a href="#contact" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline flex items-center gap-1">
+                            <span data-i18n="bento_hire_link">İletişime Geç</span> <i class="fas fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Box 3: Core Tech Stack Bento Card (Spans 4 cols) -->
+                <div class="bento-card rounded-3xl p-7 md:col-span-3 lg:col-span-4 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-mono uppercase tracking-wider text-slate-400" data-i18n="bento_stack_label">Ana Teknoloji Yığını</span>
+                            <i class="fas fa-cubes text-cyan-400"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-4" data-i18n="bento_stack_title">Üretimde Kullandığım Teknolojiler</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-500/10 text-rose-500 border border-rose-500/20">NestJS</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">Prisma ORM</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20">React Native (Expo)</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20">PostgreSQL</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Supabase</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">Python & AI</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-500/10 text-purple-400 border border-purple-500/20">C# / .NET</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">Docker & Linux</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs">
+                        <span class="text-slate-500 dark:text-slate-400" data-i18n="bento_stack_sub">3 Ana Disiplin</span>
+                        <a href="#skills" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">
+                            <span data-i18n="bento_stack_more">Tüm Yetenek Matrisi</span> →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Box 4: Spotlight Case Study Card (Clozy + PhishGuard AI) (Spans 4 cols) -->
+                <div class="bento-card rounded-3xl p-7 md:col-span-3 lg:col-span-4 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-mono uppercase tracking-wider text-amber-500" data-i18n="bento_feat_label">Öne Çıkan Vaka Analizleri</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-amber-500/10 text-amber-400 border border-amber-500/20">Case Studies</span>
+                        </div>
+
+                        <div class="space-y-3 mt-3">
+                            <a href="#projects" onclick="filterProjects('ai')" class="block p-3.5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 hover:border-blue-500/50 transition group">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold text-sm group-hover:text-blue-500 transition">Clozy — AI Gardırop Asistanı</span>
+                                    <i class="fas fa-arrow-up-right-from-square text-xs text-slate-400"></i>
+                                </div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Expo • NestJS • Prisma • Cloud Vision API</p>
+                            </a>
+
+                            <a href="#projects" onclick="filterProjects('ai')" class="block p-3.5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500/50 transition group">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold text-sm group-hover:text-emerald-400 transition">PhishGuard AI — Oltalama Tespiti</span>
+                                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400" data-i18n="badge_academic">Akademik Bildiri</span>
+                                </div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="bento_phish_sub">Gerçek Zamanlı Risk Analizi & ML</p>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs">
+                        <span class="text-slate-500 dark:text-slate-400" data-i18n="bento_proj_count">6+ Gerçek Dünya Projesi</span>
+                        <a href="#projects" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline" data-i18n="bento_proj_all">Tümünü Gör →</a>
+                    </div>
+                </div>
+
+                <!-- Box 5: Live GitHub Stats & Activity Card (Spans 4 cols) -->
+                <div class="bento-card rounded-3xl p-7 md:col-span-3 lg:col-span-4 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-mono uppercase tracking-wider text-slate-400">GitHub & Open Source</span>
+                            <a href="https://github.com/5510-RGB" target="_blank" rel="noopener" class="text-xs font-mono text-blue-500 hover:underline flex items-center gap-1">
+                                @5510-RGB <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+
+                        <!-- Stats Metrics Grid -->
+                        <div class="grid grid-cols-3 gap-2.5 my-4">
+                            <div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 text-center">
+                                <span id="gh-repos" class="text-xl font-extrabold text-blue-500 block">12+</span>
+                                <span class="text-[11px] text-slate-500 dark:text-slate-400" data-i18n="gh_repos_label">Repo</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 text-center">
+                                <span class="text-xl font-extrabold text-emerald-500 block">4+</span>
+                                <span class="text-[11px] text-slate-500 dark:text-slate-400" data-i18n="gh_prod_label">Tam Kapsamlı</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 text-center">
+                                <span class="text-xl font-extrabold text-purple-500 block">1</span>
+                                <span class="text-[11px] text-slate-500 dark:text-slate-400" data-i18n="gh_paper_label">Akademik</span>
+                            </div>
+                        </div>
+
+                        <!-- Visual Contribution Activity Bar -->
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-[11px] font-mono text-slate-400">
+                                <span data-i18n="gh_act_label">Kodlama & Araştırma Aktivitesi</span>
+                                <span class="text-emerald-400">Active</span>
+                            </div>
+                            <div class="grid grid-cols-12 gap-1 pt-1" aria-hidden="true">
+                                <div class="h-3 rounded-sm bg-emerald-500/30"></div>
+                                <div class="h-3 rounded-sm bg-emerald-500/60"></div>
+                                <div class="h-3 rounded-sm bg-emerald-500/40"></div>
+                                <div class="h-3 rounded-sm bg-emerald-500/80"></div>
+                                <div class="h-3 rounded-sm bg-emerald-500"></div>
+                                <div class="h-3 rounded-sm bg-emerald-500/50"></div>
+                                <div class="h-3 rounded-sm bg-emerald-500/90"></div>
+                                <div class="h-3 rounded-sm bg-emerald-500/70"></div>
+                                <div class="h-3 rounded-sm bg-emerald-500"></div>
+                                <div class="h-3 rounded-sm bg-emerald-500/60"></div>
+                                <div class="h-3 rounded-sm bg-emerald-500/90"></div>
+                                <div class="h-3 rounded-sm bg-emerald-400"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs">
+                        <span class="text-slate-500 dark:text-slate-400" data-i18n="gh_footer_note">Açık kaynak projeler</span>
+                        <a href="https://github.com/5510-RGB" target="_blank" rel="noopener" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline" data-i18n="gh_profile_link">GitHub Profilim →</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==========================================
+             2. CASE STUDIES & PROJECT SHOWCASE
+             ========================================== -->
+        <section id="projects" class="space-y-8 scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-2">
+                        <i class="fas fa-microchip"></i>
+                        <span data-i18n="proj_eyebrow">Proje Vitrini & Vaka Analizleri</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight" data-i18n="proj_heading">Öne Çıkan Mühendislik Projeleri</h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2 max-w-2xl" data-i18n="proj_subheading">
+                        Gerçek dünya problemlerine yönelik geliştirdiğim yapay zeka, mobil, full-stack web ve masaüstü/sistem mimarisi çalışmaları.
+                    </p>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div class="flex flex-wrap gap-2" role="tablist" aria-label="Proje Kategorileri">
+                    <button onclick="filterProjects('all')" data-filter="all" class="filter-btn active-filter px-4 py-2 rounded-xl text-xs font-semibold transition bg-blue-600 text-white shadow-md shadow-blue-600/25">
+                        <span data-i18n="filter_all">Tümü</span>
+                    </button>
+                    <button onclick="filterProjects('mobile-web')" data-filter="mobile-web" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition bg-slate-200/80 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700">
+                        <span data-i18n="filter_mobile">Mobil & Web</span>
+                    </button>
+                    <button onclick="filterProjects('ai')" data-filter="ai" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition bg-slate-200/80 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700">
+                        <span data-i18n="filter_ai">Yapay Zeka & Veri</span>
+                    </button>
+                    <button onclick="filterProjects('csharp')" data-filter="csharp" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition bg-slate-200/80 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700">
+                        <span data-i18n="filter_csharp">C# & Masaüstü</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                <!-- CASE STUDY 1: CLOZY -->
+                <article data-categories="mobile-web ai" class="project-item bento-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between reveal">
+                    <div class="space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center text-white text-xl shadow-lg shadow-indigo-500/25">
+                                    <i class="fas fa-shirt"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-mono uppercase tracking-wider text-indigo-400 block" data-i18n="clozy_type">Vaka Analizi • Mobil & AI</span>
+                                    <h3 class="text-xl font-bold">Clozy — AI Gardırop & Kombin Asistanı</h3>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">Case Study</span>
+                        </div>
+
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="clozy_desc">
+                            Kullanıcıların gardıroplarındaki kıyafetleri dijitalleştiren ve görüntü işleme ile otomatik analiz ederek hava durumu, stil ve renk uyumuna göre günlük kombin önerileri sunan akıllı mobil asistan.
+                        </p>
+
+                        <!-- Architecture Highlights Box -->
+                        <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800/90 space-y-2 text-xs">
+                            <div class="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                                <i class="fas fa-sitemap text-indigo-400"></i>
+                                <span data-i18n="arch_title">Sistem Mimarisi & Öne Çıkanlar</span>
+                            </div>
+                            <ul class="space-y-1.5 text-slate-600 dark:text-slate-400 list-disc list-inside">
+                                <li data-i18n="clozy_b1"><strong>Google Cloud Vision API:</strong> Kıyafet fotoğraflarından otomatik kategori, renk paleti ve desen çıkarımı.</li>
+                                <li data-i18n="clozy_b2"><strong>NestJS & Prisma ORM:</strong> Tip güvenli, modüler REST API ve ilişkisel PostgreSQL veritabanı şeması.</li>
+                                <li data-i18n="clozy_b3"><strong>Expo (React Native):</strong> Akıcı kamera entegrasyonu ve çapraz platform (iOS & Android) mobil deneyim.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Tech Badges -->
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Expo (React Native)</span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">NestJS</span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Prisma ORM</span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">PostgreSQL</span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-indigo-500/15 text-indigo-400">Google Cloud Vision API</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between">
+                        <a href="https://github.com/5510-RGB" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+                            <i class="fab fa-github"></i> <span data-i18n="link_repo">Kaynak Kodu & Mimari</span>
+                        </a>
+                        <span class="text-xs font-mono text-slate-400">Mobile + Cloud AI</span>
+                    </div>
+                </article>
+
+                <!-- CASE STUDY 2: PHISHGUARD AI -->
+                <article data-categories="ai" class="project-item bento-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between reveal">
+                    <div class="space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white text-xl shadow-lg shadow-emerald-500/25">
+                                    <i class="fas fa-shield-halved"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-mono uppercase tracking-wider text-emerald-400 block" data-i18n="phish_type">Akademik Araştırma & Yapay Zeka</span>
+                                    <h3 class="text-xl font-bold">PhishGuard AI — Oltalama & Risk Analizi</h3>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20" data-i18n="phish_badge">Akademik Bildiri</span>
+                        </div>
+
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="phish_desc">
+                            Şüpheli bağlantıları, alan adı (domain) karakteristiklerini ve sayfa içeriklerini makine öğrenmesi ile gerçek zamanlı analiz ederek oltalama (phishing) saldırılarını erken aşamada tespit eden yapay zeka güvenlik platformu.
+                        </p>
+
+                        <!-- Architecture Highlights Box -->
+                        <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800/90 space-y-2 text-xs">
+                            <div class="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                                <i class="fas fa-microscope text-emerald-400"></i>
+                                <span data-i18n="phish_arch_title">Araştırma & Teknik Katkılar</span>
+                            </div>
+                            <ul class="space-y-1.5 text-slate-600 dark:text-slate-400 list-disc list-inside">
+                                <li data-i18n="phish_b1"><strong>Gerçek Zamanlı Risk Skorlama:</strong> URL leksikal analizi, SSL/WHOIS doğrulaması ve içerik tabanlı öznitelik çıkarımı.</li>
+                                <li data-i18n="phish_b2"><strong>Akademik Bildiri & Metodoloji:</strong> Düşük yanlış-pozitif (false-positive) oranı hedefleyen sınıflandırma hattı ve deneysel doğrulama.</li>
+                                <li data-i18n="phish_b3"><strong>Explainable AI Raporu:</strong> Kullanıcılara bir bağlantının neden tehlikeli olduğunu şeffaf biçimde açıklayan risk matrisi.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Tech Badges -->
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Python</span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Machine Learning</span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">NLP & URL Analysis</span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-emerald-500/15 text-emerald-400">Real-Time Risk AI</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between">
+                        <a href="https://github.com/5510-RGB" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+                            <i class="fab fa-github"></i> <span data-i18n="link_research">Proje & Araştırma Detayları</span>
+                        </a>
+                        <span class="text-xs font-mono text-slate-400">AI Security • Research</span>
+                    </div>
+                </article>
+
+                <!-- CASE STUDY 3: FINTRACK AI -->
+                <article data-categories="ai mobile-web" class="project-item bento-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between reveal">
+                    <div class="space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white text-xl shadow-lg shadow-amber-500/25">
+                                    <i class="fas fa-chart-pie"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-mono uppercase tracking-wider text-amber-400 block" data-i18n="fintrack_type">Veri Görselleştirme & FinTech AI</span>
+                                    <h3 class="text-xl font-bold">FinTrack AI — Akıllı Finans Analitiği</h3>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">Data & Web</span>
+                        </div>
+
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="fintrack_desc">
+                            Gelir, gider ve yatırım verilerini dinamik grafiklerle görselleştiren; harcama alışkanlıklarını analiz ederek yapay zeka destekli bütçe optimizasyonu ve gelecek dönem tahmini sunan full-stack finans uygulaması.
+                        </p>
+
+                        <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800/90 space-y-2 text-xs">
+                            <ul class="space-y-1.5 text-slate-600 dark:text-slate-400 list-disc list-inside">
+                                <li data-i18n="fintrack_b1"><strong>İnteraktif Veri Görselleştirme:</strong> Kategori bazlı nakit akışı, trend çizgileri ve anomali uyarı panelleri.</li>
+                                <li data-i18n="fintrack_b2"><strong>Bulut Senkronizasyonu:</strong> Supabase & PostgreSQL ile gerçek zamanlı veri saklama ve güvenli oturum yönetimi.</li>
+                            </ul>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">JavaScript / TypeScript</span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Supabase</span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Python Analytics</span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-amber-500/15 text-amber-400">Data Visualization</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between">
+                        <a href="https://github.com/5510-RGB" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+                            <i class="fab fa-github"></i> <span data-i18n="link_repo_demo">GitHub Repo & İnceleme</span>
+                        </a>
+                        <span class="text-xs font-mono text-slate-400">FinTech • Analytics</span>
+                    </div>
+                </article>
+
+                <!-- CASE STUDY 4: URFA-LINK -->
+                <article data-categories="mobile-web" class="project-item bento-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between reveal">
+                    <div class="space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white text-xl shadow-lg shadow-cyan-500/25">
+                                    <i class="fas fa-network-wired"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-mono uppercase tracking-wider text-cyan-400 block" data-i18n="urfa_type">Full-Stack Web & Mobil Platform</span>
+                                    <h3 class="text-xl font-bold">Urfa-Link — Dijital Şehir & Bağlantı Ağı</h3>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">Full-Stack</span>
+                        </div>
+
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="urfa_desc">
+                            Yerel işletmeleri, etkinlikleri, ulaşım ve kültür noktalarını tek bir modern dijital çatı altında birleştiren, hızlı arama ve konum tabanlı filtreleme sunan full-stack web ve mobil uyumlu platform.
+                        </p>
+
+                        <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800/90 space-y-2 text-xs">
+                            <ul class="space-y-1.5 text-slate-600 dark:text-slate-400 list-disc list-inside">
+                                <li data-i18n="urfa_b1"><strong>Uçtan Uca Mimari:</strong> RESTful API servisleri, ilişkisel veritabanı tasarımı ve yüksek hızlı önyüz deneyimi.</li>
+                                <li data-i18n="urfa_b2"><strong>Modern UI/UX:</strong> Mobil öncelikli (mobile-first) duyarlı tasarım ve optimize edilmiş sorgu performansı.</li>
+                            </ul>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">React / React Native</span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">NestJS / Node.js</span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">PostgreSQL</span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-cyan-500/15 text-cyan-400">REST API</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between">
+                        <a href="https://github.com/5510-RGB" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+                            <i class="fab fa-github"></i> <span data-i18n="link_repo_demo">GitHub Repo & İnceleme</span>
+                        </a>
+                        <span class="text-xs font-mono text-slate-400">Web & Mobile</span>
+                    </div>
+                </article>
+
+                <!-- CASE STUDY 5: C# & DESKTOP / ENTERPRISE SUITE -->
+                <article data-categories="csharp" class="project-item bento-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between reveal">
+                    <div class="space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-500 to-violet-600 flex items-center justify-center text-white text-xl shadow-lg shadow-purple-500/25">
+                                    <i class="fas fa-desktop"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-mono uppercase tracking-wider text-purple-400 block" data-i18n="cs_type">C# • .NET • Masaüstü & Otomasyon</span>
+                                    <h3 class="text-xl font-bold" data-i18n="cs_title">C# Kurumsal Otomasyon & Masaüstü Sistemleri</h3>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/10 text-purple-400 border border-purple-500/20">C# & .NET</span>
+                        </div>
+
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="cs_desc">
+                            Nesne Yönelimli Programlama (OOP) prensipleri, katmanlı mimari ve SQL Server kullanılarak geliştirilen stok/envanter takibi, masaüstü yönetim araçları ve .NET tabanlı sistem uygulamaları.
+                        </p>
+
+                        <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800/90 space-y-2 text-xs">
+                            <ul class="space-y-1.5 text-slate-600 dark:text-slate-400 list-disc list-inside">
+                                <li data-i18n="cs_b1"><strong>Katmanlı Mimari & OOP:</strong> SOLID prensiplerine uygun servis, veri erişim (Entity Framework / ADO.NET) ve arayüz katmanları.</li>
+                                <li data-i18n="cs_b2"><strong>Raporlama & PDF Motoru:</strong> Dinamik belge üretimi, veritabanı yedekleme ve rol tabanlı yetkilendirme.</li>
+                            </ul>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">C#</span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">.NET Core</span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">SQL Server</span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-purple-500/15 text-purple-400">OOP & Clean Architecture</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between">
+                        <a href="https://github.com/5510-RGB" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+                            <i class="fab fa-github"></i> <span data-i18n="link_repo">Kaynak Kodu & Mimari</span>
+                        </a>
+                        <span class="text-xs font-mono text-slate-400">Desktop & Systems</span>
+                    </div>
+                </article>
+
+                <!-- CASE STUDY 6: MODERN BENTO PORTFOLIO ARCHITECTURE -->
+                <article data-categories="mobile-web" class="project-item bento-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between reveal">
+                    <div class="space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-sky-500 flex items-center justify-center text-white text-xl shadow-lg shadow-blue-500/25">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-mono uppercase tracking-wider text-sky-400 block" data-i18n="port_type">Edge-Ready Statik Mimari</span>
+                                    <h3 class="text-xl font-bold" data-i18n="port_title">Bento Dev Portfolio & Cmd+K Engine</h3>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20">Vercel + GH Pages</span>
+                        </div>
+
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="port_desc">
+                            Sıfır derleme yüküyle Vercel ve GitHub Pages üzerinde anında açılan; Bento Grid düzeni, klavye odaklı Cmd+K komut paleti, canlı TR/EN dil motoru ve dinamik PDF CV üreticisi barındıran modern web uygulaması.
+                        </p>
+
+                        <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800/90 space-y-2 text-xs">
+                            <ul class="space-y-1.5 text-slate-600 dark:text-slate-400 list-disc list-inside">
+                                <li data-i18n="port_b1"><strong>Ultra Hızlı Dağıtım:</strong> Eski sunucu bağımlılıklarından arındırılmış saf HTML5, Tailwind CSS ve modüler Vanilla JS.</li>
+                                <li data-i18n="port_b2"><strong>Geliştirici Deneyimi:</strong> Sayfa yenilenmeden anlık i18n dil geçişi ve klavye kısayolları.</li>
+                            </ul>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">HTML5</span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Tailwind CSS</span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Vanilla JS (ES6+)</span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-sky-500/15 text-sky-400">Vercel Edge</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between">
+                        <a href="https://github.com/5510-RGB" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+                            <i class="fab fa-github"></i> <span data-i18n="link_repo">Kaynak Kodu & Mimari</span>
+                        </a>
+                        <span class="text-xs font-mono text-slate-400">100/100 Lighthouse</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ==========================================
+             3. TECHNICAL SKILL MATRIX (DOMAIN GROUPED)
+             ========================================== -->
+        <section id="skills" class="space-y-8 scroll-mt-24">
+            <div class="reveal">
+                <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-2">
+                    <i class="fas fa-layer-group"></i>
+                    <span data-i18n="skills_eyebrow">Mimari Yetkinlikler</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight" data-i18n="skills_heading">Teknik Yetenek Matrisi</h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2 max-w-2xl" data-i18n="skills_subheading">
+                    Klişe yüzde çubukları yerine, teknolojileri gerçek projelerde kullandığım mimari katmanlara ve uzmanlık alanlarına göre gruplandırılmış yetkinlik haritası.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                <!-- Group 1: Backend & Database -->
+                <div class="bento-card rounded-3xl p-7 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex items-center gap-3.5 mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-500 text-xl">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold" data-i18n="sk_cat1_title">Backend & Veritabanı</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="sk_cat1_sub">Ölçeklenebilir API & Veri Katmanı</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 flex items-start justify-between gap-3">
+                                <div>
+                                    <div class="font-bold text-sm text-slate-900 dark:text-white">NestJS & Node.js</div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="sk_nestjs_desc">Modüler mimari, Dependency Injection, JWT Auth, REST API</p>
+                                </div>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-rose-500/10 text-rose-400 shrink-0">Core</span>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 flex items-start justify-between gap-3">
+                                <div>
+                                    <div class="font-bold text-sm text-slate-900 dark:text-white">Prisma ORM</div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="sk_prisma_desc">Tip güvenli şema tasarımı, migrasyonlar ve ilişkisel sorgu optimizasyonu</p>
+                                </div>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-indigo-500/10 text-indigo-400 shrink-0">ORM</span>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 flex items-start justify-between gap-3">
+                                <div>
+                                    <div class="font-bold text-sm text-slate-900 dark:text-white">PostgreSQL & SQL Server</div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="sk_pg_desc">İlişkisel veri modelleme, indeksleme ve karmaşık sorgular</p>
+                                </div>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-blue-500/10 text-blue-400 shrink-0">RDBMS</span>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 flex items-start justify-between gap-3">
+                                <div>
+                                    <div class="font-bold text-sm text-slate-900 dark:text-white">Supabase & Cloud BaaS</div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="sk_supa_desc">Gerçek zamanlı abonelikler, Row-Level Security (RLS) ve depolama</p>
+                                </div>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-400 shrink-0">Cloud</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group 2: Mobile & Frontend -->
+                <div class="bento-card rounded-3xl p-7 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex items-center gap-3.5 mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 text-xl">
+                                <i class="fas fa-mobile-screen-button"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold" data-i18n="sk_cat2_title">Mobil & Frontend</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="sk_cat2_sub">Çapraz Platform & Modern Arayüz</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 flex items-start justify-between gap-3">
+                                <div>
+                                    <div class="font-bold text-sm text-slate-900 dark:text-white">React Native & Expo</div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="sk_rn_desc">Kamera/galeri donanım entegrasyonu, navigasyon ve native performans</p>
+                                </div>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-sky-500/10 text-sky-400 shrink-0">Mobile</span>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 flex items-start justify-between gap-3">
+                                <div>
+                                    <div class="font-bold text-sm text-slate-900 dark:text-white">JavaScript (ES6+) & TypeScript</div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="sk_js_desc">Asenkron veri akışı, DOM mimarisi ve tip güvenli geliştirme</p>
+                                </div>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-amber-500/10 text-amber-400 shrink-0">Lang</span>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 flex items-start justify-between gap-3">
+                                <div>
+                                    <div class="font-bold text-sm text-slate-900 dark:text-white">HTML5, CSS3 & Tailwind CSS</div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="sk_tw_desc">Bento Grid sistemleri, karanlık tema, duyarlı (responsive) tasarım</p>
+                                </div>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-cyan-500/10 text-cyan-400 shrink-0">UI/UX</span>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 flex items-start justify-between gap-3">
+                                <div>
+                                    <div class="font-bold text-sm text-slate-900 dark:text-white" data-i18n="sk_viz_title">Veri Görselleştirme & Dashboard</div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="sk_viz_desc">Finansal ve analitik metrikler için gerçek zamanlı grafik arayüzleri</p>
+                                </div>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-purple-500/10 text-purple-400 shrink-0">Charts</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group 3: Desktop, AI & Systems -->
+                <div class="bento-card rounded-3xl p-7 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex items-center gap-3.5 mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-xl">
+                                <i class="fas fa-terminal"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold" data-i18n="sk_cat3_title">Masaüstü, AI & Sistem</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="sk_cat3_sub">Yapay Zeka, OOP & DevOps Araçları</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 flex items-start justify-between gap-3">
+                                <div>
+                                    <div class="font-bold text-sm text-slate-900 dark:text-white">Python & AI / Vision API</div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="sk_py_desc">PhishGuard makine öğrenmesi hattı, Google Cloud Vision entegrasyonu</p>
+                                </div>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-400 shrink-0">AI/ML</span>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 flex items-start justify-between gap-3">
+                                <div>
+                                    <div class="font-bold text-sm text-slate-900 dark:text-white">C# & Java</div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="sk_cs_desc">Nesne yönelimli mimari (OOP), masaüstü otomasyon ve algoritma tasarımı</p>
+                                </div>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-purple-500/10 text-purple-400 shrink-0">OOP</span>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 flex items-start justify-between gap-3">
+                                <div>
+                                    <div class="font-bold text-sm text-slate-900 dark:text-white">Docker & Linux</div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="sk_docker_desc">Konteynerizasyon, geliştirme ortamı izolasyonu ve kabuk (shell) yönetimi</p>
+                                </div>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-sky-500/10 text-sky-400 shrink-0">DevOps</span>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 flex items-start justify-between gap-3">
+                                <div>
+                                    <div class="font-bold text-sm text-slate-900 dark:text-white">Git, GitHub & Vercel</div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="sk_git_desc">Versiyon kontrolü, CI/CD iş akışları ve hızlı bulut dağıtımı</p>
+                                </div>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-500/10 text-slate-400 shrink-0">Workflow</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==========================================
+             4. DYNAMIC CV & SERVERLESS CONTACT FORM
+             ========================================== -->
+        <section id="contact" class="scroll-mt-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                <!-- Left Info & Dynamic CV Card (Spans 5 cols) -->
+                <div class="bento-card rounded-3xl p-7 sm:p-9 lg:col-span-5 flex flex-col justify-between reveal">
+                    <div class="space-y-6">
+                        <div>
+                            <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-2">
+                                <i class="fas fa-paper-plane"></i>
+                                <span data-i18n="contact_eyebrow">İletişim & İş Birliği</span>
+                            </div>
+                            <h2 class="text-3xl font-extrabold tracking-tight" data-i18n="contact_heading">Birlikte Çalışalım</h2>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 leading-relaxed" data-i18n="contact_desc">
+                                Staj olanakları, freelance projeler, akademik iş birlikleri veya teknik sorularınız için doğrudan form üzerinden ya da e-posta ile ulaşabilirsiniz.
+                            </p>
+                        </div>
+
+                        <!-- Contact Details List -->
+                        <div class="space-y-3">
+                            <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-[11px] font-mono text-slate-400 block">E-posta</span>
+                                        <a href="mailto:mehmetpolatmac@gmail.com" class="text-sm font-semibold hover:text-blue-500 transition">mehmetpolatmac@gmail.com</a>
+                                    </div>
+                                </div>
+                                <button onclick="copyEmail()" class="p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-400 hover:text-blue-500 transition" title="Kopyala">
+                                    <i class="far fa-copy"></i>
+                                </button>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
+                                    <i class="fas fa-building-columns"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-mono text-slate-400 block" data-i18n="contact_uni_label">Üniversite</span>
+                                    <span class="text-sm font-semibold" data-i18n="contact_uni_val">Fırat Üniversitesi — Yazılım Mühendisliği</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic PDF CV Highlight Box -->
+                    <div class="mt-8 p-5 rounded-2xl bg-gradient-to-br from-blue-600/15 via-indigo-600/10 to-cyan-500/10 border border-blue-500/30 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono uppercase tracking-wider text-blue-500 dark:text-blue-400 font-semibold" data-i18n="cv_box_badge">Güncel Özgeçmiş (TR / EN)</span>
+                            <i class="fas fa-file-pdf text-red-500 text-lg"></i>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="cv_box_desc">
+                            Tüm projelerimi, eğitim bilgilerimi ve teknik yetenek matrisimi içeren yazdırılabilir PDF özgeçmişimi tek tıkla görüntüleyin veya indirin.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <a href="cv.html?print=1" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-md shadow-blue-600/20 transition">
+                                <i class="fas fa-download"></i>
+                                <span data-i18n="cv_btn_download">PDF CV İndir</span>
+                            </a>
+                            <a href="cv.html" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/80 dark:bg-slate-900/80 hover:bg-white dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-semibold border border-slate-300 dark:border-slate-700 transition">
+                                <i class="fas fa-eye"></i>
+                                <span data-i18n="cv_btn_preview">Web'de Görüntüle</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Serverless Contact Form (Formspree) (Spans 7 cols) -->
+                <div class="bento-card rounded-3xl p-7 sm:p-9 lg:col-span-7 reveal">
+                    <h3 class="text-xl font-bold mb-1" data-i18n="form_title">Hızlı Mesaj Gönder</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-6" data-i18n="form_subtitle">
+                        Sunucu gerektirmeyen doğrudan Formspree altyapısı ile mesajınız anında e-posta kutuma düşer.
+                    </p>
+
+                    <form action="https://formspree.io/f/xovkrnjn" method="POST" id="contact-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="input-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5" data-i18n="form_name_label">Adınız Soyadınız</label>
+                                <input id="input-name" type="text" name="name" required
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 focus:border-blue-500 focus:outline-none text-sm transition"
+                                    placeholder="Mehmet Polat" />
+                            </div>
+                            <div>
+                                <label for="input-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5" data-i18n="form_email_label">E-posta Adresiniz</label>
+                                <input id="input-email" type="email" name="email" required
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 focus:border-blue-500 focus:outline-none text-sm transition"
+                                    placeholder="ornek@domain.com" />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="input-subject" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5" data-i18n="form_subject_label">Konu</label>
+                            <input id="input-subject" type="text" name="subject" required
+                                class="w-full px-4 py-3 rounded-xl bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 focus:border-blue-500 focus:outline-none text-sm transition"
+                                placeholder="Proje Teklifi / Staj / İş Birliği" />
+                        </div>
+
+                        <div>
+                            <label for="input-message" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5" data-i18n="form_msg_label">Mesajınız</label>
+                            <textarea id="input-message" name="message" rows="5" required
+                                class="w-full px-4 py-3 rounded-xl bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 focus:border-blue-500 focus:outline-none text-sm transition resize-none"
+                                placeholder="Merhaba Mehmet Polat, ..."></textarea>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                            <span class="text-xs text-slate-400 font-mono flex items-center gap-1.5">
+                                <i class="fas fa-lock text-emerald-500"></i>
+                                <span data-i18n="form_secure">SSL & Serverless Doğrudan İletim</span>
+                            </span>
+                            <button type="submit" id="submit-btn" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-600/25 transition">
+                                <i class="fas fa-paper-plane"></i>
+                                <span data-i18n="form_submit">Mesajı Gönder</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Status Feedback Box -->
+                    <div id="form-feedback" class="hidden mt-4 p-4 rounded-2xl text-sm font-medium"></div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 mt-20 py-8 bg-white/40 dark:bg-[#0B1120]/60 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-800 dark:text-slate-200">Mehmet Polat Maç</span>
+                <span>—</span>
+                <span data-i18n="footer_rights">Tüm hakları saklıdır. Vercel & GitHub Pages ile güçlendirilmiştir.</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="openCmdPalette()" class="hover:text-blue-500 transition font-mono">
+                    <i class="fas fa-terminal mr-1"></i>Cmd + K
+                </button>
+                <a href="cv.html" target="_blank" class="hover:text-blue-500 transition">CV</a>
+                <a href="https://github.com/5510-RGB" target="_blank" rel="noopener" class="hover:text-blue-500 transition">GitHub</a>
+                <a href="https://www.linkedin.com/in/mehmet-polat-ma%C3%A7-a01462332/" target="_blank" rel="noopener" class="hover:text-blue-500 transition">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         5. INTERACTIVE COMMAND PALETTE (Cmd + K)
+         ========================================== -->
+    <div id="cmd-modal" class="hidden-modal fixed inset-0 z-50 flex items-start justify-center pt-20 sm:pt-28 px-4">
+        <!-- Backdrop -->
+        <div class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm" onclick="closeCmdPalette()"></div>
+
+        <!-- Palette Dialog -->
+        <div class="relative w-full max-w-xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 shadow-2xl overflow-hidden z-10">
+            <!-- Search Input Header -->
+            <div class="flex items-center px-4 py-3.5 border-b border-slate-200 dark:border-slate-800 gap-3">
+                <i class="fas fa-terminal text-blue-500 text-sm"></i>
+                <input id="cmd-input" type="text" autocomplete="off"
+                    class="w-full bg-transparent text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none"
+                    placeholder="Komut yazın veya arayın... (örn: Clozy, CV, E-posta, Tema, Dil)" />
+                <kbd onclick="closeCmdPalette()" class="cursor-pointer px-2 py-0.5 text-[10px] font-mono rounded bg-slate-100 dark:bg-slate-800 text-slate-500 border border-slate-200 dark:border-slate-700">ESC</kbd>
+            </div>
+
+            <!-- Command Results List -->
+            <div id="cmd-list" class="max-h-80 overflow-y-auto p-2 space-y-1 text-sm">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Footer Hints -->
+            <div class="px-4 py-2.5 bg-slate-50 dark:bg-slate-950/60 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-400">
+                <span><kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">↑↓</kbd> Gezin &nbsp; <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">↵</kbd> Çalıştır</span>
+                <span>Mehmet Polat Maç • CLI v2.0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification for Copy / Actions -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-12 opacity-0 pointer-events-none transition-all duration-300 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-blue-600 text-white text-xs font-semibold shadow-xl flex items-center gap-2.5">
+        <i class="fas fa-circle-check text-emerald-300"></i>
+        <span id="toast-text">İşlem tamamlandı</span>
+    </div>
+
+    <!-- ==========================================
+         APPLICATION JAVASCRIPT (i18n, Theme, Filter, Cmd+K)
+         ========================================== -->
+    <script>
+        /* ----------------------------------------------------
+           1. BILINGUAL DICTIONARY (TR / EN)
+        ---------------------------------------------------- */
+        const translations = {
+            tr: {
+                nav_overview: "Genel Bakış",
+                nav_projects: "Projeler",
+                nav_skills: "Yetenek Matrisi",
+                nav_contact: "İletişim",
+                nav_cmd: "Komutlar",
+                nav_cv: "CV İndir",
+                status_badge: "Fırat Üniversitesi - Yazılım Mühendisliği | Staj ve Projelere Açık",
+                cmd_hint: "Hızlı gezinme için Cmd + K tuşlarına basın",
+                hero_tag: "Full-Stack • Mobil • Yapay Zeka",
+                hero_greeting: "Merhaba, ben",
+                hero_bio: "Fırat Üniversitesi Yazılım Mühendisliği öğrencisiyim. Fikirden ürüne uçtan uca ölçeklenebilir backend servisleri (NestJS, Prisma, PostgreSQL), modern mobil uygulamalar (React Native / Expo) ve yapay zeka destekli akıllı çözümler geliştiriyorum.",
+                btn_explore: "Vaka Analizlerini İncele",
+                btn_download_cv: "Dinamik PDF CV",
+                btn_copy_email: "E-postayı Kopyala",
+                bento_loc_label: "Konum & Akademik",
+                bento_uni_title: "Fırat Üniversitesi",
+                bento_uni_dept: "Yazılım Mühendisliği",
+                bento_status_key: "Çalışma Durumu",
+                bento_status_val: "Staj & Projelere Açık",
+                bento_focus_key: "Odak Alanı",
+                bento_remote: "Uzaktan / Hibrit Uyumlu",
+                bento_hire_link: "İletişime Geç",
+                bento_stack_label: "Ana Teknoloji Yığını",
+                bento_stack_title: "Üretimde Kullandığım Teknolojiler",
+                bento_stack_sub: "3 Ana Disiplin",
+                bento_stack_more: "Tüm Yetenek Matrisi",
+                bento_feat_label: "Öne Çıkan Vaka Analizleri",
+                badge_academic: "Akademik Bildiri",
+                bento_phish_sub: "Gerçek Zamanlı Risk Analizi & ML",
+                bento_proj_count: "6+ Gerçek Dünya Projesi",
+                bento_proj_all: "Tümünü Gör →",
+                gh_repos_label: "Repo",
+                gh_prod_label: "Tam Kapsamlı",
+                gh_paper_label: "Akademik",
+                gh_act_label: "Kodlama & Araştırma Aktivitesi",
+                gh_footer_note: "Açık kaynak projeler",
+                gh_profile_link: "GitHub Profilim →",
+                proj_eyebrow: "Proje Vitrini & Vaka Analizleri",
+                proj_heading: "Öne Çıkan Mühendislik Projeleri",
+                proj_subheading: "Gerçek dünya problemlerine yönelik geliştirdiğim yapay zeka, mobil, full-stack web ve masaüstü/sistem mimarisi çalışmaları.",
+                filter_all: "Tümü",
+                filter_mobile: "Mobil & Web",
+                filter_ai: "Yapay Zeka & Veri",
+                filter_csharp: "C# & Masaüstü",
+                clozy_type: "Vaka Analizi • Mobil & AI",
+                clozy_desc: "Kullanıcıların gardıroplarındaki kıyafetleri dijitalleştiren ve görüntü işleme ile otomatik analiz ederek hava durumu, stil ve renk uyumuna göre günlük kombin önerileri sunan akıllı mobil asistan.",
+                arch_title: "Sistem Mimarisi & Öne Çıkanlar",
+                clozy_b1: "Google Cloud Vision API: Kıyafet fotoğraflarından otomatik kategori, renk paleti ve desen çıkarımı.",
+                clozy_b2: "NestJS & Prisma ORM: Tip güvenli, modüler REST API ve ilişkisel PostgreSQL veritabanı şeması.",
+                clozy_b3: "Expo (React Native): Akıcı kamera entegrasyonu ve çapraz platform (iOS & Android) mobil deneyim.",
+                phish_type: "Akademik Araştırma & Yapay Zeka",
+                phish_badge: "Akademik Bildiri",
+                phish_desc: "Şüpheli bağlantıları, alan adı (domain) karakteristiklerini ve sayfa içeriklerini makine öğrenmesi ile gerçek zamanlı analiz ederek oltalama (phishing) saldırılarını erken aşamada tespit eden yapay zeka güvenlik platformu.",
+                phish_arch_title: "Araştırma & Teknik Katkılar",
+                phish_b1: "Gerçek Zamanlı Risk Skorlama: URL leksikal analizi, SSL/WHOIS doğrulaması ve içerik tabanlı öznitelik çıkarımı.",
+                phish_b2: "Akademik Bildiri & Metodoloji: Düşük yanlış-pozitif oranı hedefleyen sınıflandırma hattı ve deneysel doğrulama.",
+                phish_b3: "Explainable AI Raporu: Kullanıcılara bir bağlantının neden tehlikeli olduğunu şeffaf biçimde açıklayan risk matrisi.",
+                fintrack_type: "Veri Görselleştirme & FinTech AI",
+                fintrack_desc: "Gelir, gider ve yatırım verilerini dinamik grafiklerle görselleştiren; harcama alışkanlıklarını analiz ederek yapay zeka destekli bütçe optimizasyonu ve gelecek dönem tahmini sunan full-stack finans uygulaması.",
+                fintrack_b1: "İnteraktif Veri Görselleştirme: Kategori bazlı nakit akışı, trend çizgileri ve anomali uyarı panelleri.",
+                fintrack_b2: "Bulut Senkronizasyonu: Supabase & PostgreSQL ile gerçek zamanlı veri saklama ve güvenli oturum yönetimi.",
+                urfa_type: "Full-Stack Web & Mobil Platform",
+                urfa_desc: "Yerel işletmeleri, etkinlikleri, ulaşım ve kültür noktalarını tek bir modern dijital çatı altında birleştiren, hızlı arama ve konum tabanlı filtreleme sunan full-stack web ve mobil uyumlu platform.",
+                urfa_b1: "Uçtan Uca Mimari: RESTful API servisleri, ilişkisel veritabanı tasarımı ve yüksek hızlı önyüz deneyimi.",
+                urfa_b2: "Modern UI/UX: Mobil öncelikli (mobile-first) duyarlı tasarım ve optimize edilmiş sorgu performansı.",
+                cs_type: "C# • .NET • Masaüstü & Otomasyon",
+                cs_title: "C# Kurumsal Otomasyon & Masaüstü Sistemleri",
+                cs_desc: "Nesne Yönelimli Programlama (OOP) prensipleri, katmanlı mimari ve SQL Server kullanılarak geliştirilen stok/envanter takibi, masaüstü yönetim araçları ve .NET tabanlı sistem uygulamaları.",
+                cs_b1: "Katmanlı Mimari & OOP: SOLID prensiplerine uygun servis, veri erişim (Entity Framework / ADO.NET) ve arayüz katmanları.",
+                cs_b2: "Raporlama & PDF Motoru: Dinamik belge üretimi, veritabanı yedekleme ve rol tabanlı yetkilendirme.",
+                port_type: "Edge-Ready Statik Mimari",
+                port_title: "Bento Dev Portfolio & Cmd+K Engine",
+                port_desc: "Sıfır derleme yüküyle Vercel ve GitHub Pages üzerinde anında açılan; Bento Grid düzeni, klavye odaklı Cmd+K komut paleti, canlı TR/EN dil motoru ve dinamik PDF CV üreticisi barındıran modern web uygulaması.",
+                port_b1: "Ultra Hızlı Dağıtım: Eski sunucu bağımlılıklarından arındırılmış saf HTML5, Tailwind CSS ve modüler Vanilla JS.",
+                port_b2: "Geliştirici Deneyimi: Sayfa yenilenmeden anlık i18n dil geçişi ve klavye kısayolları.",
+                link_repo: "Kaynak Kodu & Mimari",
+                link_research: "Proje & Araştırma Detayları",
+                link_repo_demo: "GitHub Repo & İnceleme",
+                skills_eyebrow: "Mimari Yetkinlikler",
+                skills_heading: "Teknik Yetenek Matrisi",
+                skills_subheading: "Klişe yüzde çubukları yerine, teknolojileri gerçek projelerde kullandığım mimari katmanlara ve uzmanlık alanlarına göre gruplandırılmış yetkinlik haritası.",
+                sk_cat1_title: "Backend & Veritabanı",
+                sk_cat1_sub: "Ölçeklenebilir API & Veri Katmanı",
+                sk_nestjs_desc: "Modüler mimari, Dependency Injection, JWT Auth, REST API",
+                sk_prisma_desc: "Tip güvenli şema tasarımı, migrasyonlar ve ilişkisel sorgu optimizasyonu",
+                sk_pg_desc: "İlişkisel veri modelleme, indeksleme ve karmaşık sorgular",
+                sk_supa_desc: "Gerçek zamanlı abonelikler, Row-Level Security (RLS) ve depolama",
+                sk_cat2_title: "Mobil & Frontend",
+                sk_cat2_sub: "Çapraz Platform & Modern Arayüz",
+                sk_rn_desc: "Kamera/galeri donanım entegrasyonu, navigasyon ve native performans",
+                sk_js_desc: "Asenkron veri akışı, DOM mimarisi ve tip güvenli geliştirme",
+                sk_tw_desc: "Bento Grid sistemleri, karanlık tema, duyarlı (responsive) tasarım",
+                sk_viz_title: "Veri Görselleştirme & Dashboard",
+                sk_viz_desc: "Finansal ve analitik metrikler için gerçek zamanlı grafik arayüzleri",
+                sk_cat3_title: "Masaüstü, AI & Sistem",
+                sk_cat3_sub: "Yapay Zeka, OOP & DevOps Araçları",
+                sk_py_desc: "PhishGuard makine öğrenmesi hattı, Google Cloud Vision entegrasyonu",
+                sk_cs_desc: "Nesne yönelimli mimari (OOP), masaüstü otomasyon ve algoritma tasarımı",
+                sk_docker_desc: "Konteynerizasyon, geliştirme ortamı izolasyonu ve kabuk (shell) yönetimi",
+                sk_git_desc: "Versiyon kontrolü, CI/CD iş akışları ve hızlı bulut dağıtımı",
+                contact_eyebrow: "İletişim & İş Birliği",
+                contact_heading: "Birlikte Çalışalım",
+                contact_desc: "Staj olanakları, freelance projeler, akademik iş birlikleri veya teknik sorularınız için doğrudan form üzerinden ya da e-posta ile ulaşabilirsiniz.",
+                contact_uni_label: "Üniversite",
+                contact_uni_val: "Fırat Üniversitesi — Yazılım Mühendisliği",
+                cv_box_badge: "Güncel Özgeçmiş (TR / EN)",
+                cv_box_desc: "Tüm projelerimi, eğitim bilgilerimi ve teknik yetenek matrisimi içeren yazdırılabilir PDF özgeçmişimi tek tıkla görüntüleyin veya indirin.",
+                cv_btn_download: "PDF CV İndir",
+                cv_btn_preview: "Web'de Görüntüle",
+                form_title: "Hızlı Mesaj Gönder",
+                form_subtitle: "Sunucu gerektirmeyen doğrudan Formspree altyapısı ile mesajınız anında e-posta kutuma düşer.",
+                form_name_label: "Adınız Soyadınız",
+                form_email_label: "E-posta Adresiniz",
+                form_subject_label: "Konu",
+                form_msg_label: "Mesajınız",
+                form_secure: "SSL & Serverless Doğrudan İletim",
+                form_submit: "Mesajı Gönder",
+                footer_rights: "Tüm hakları saklıdır. Vercel & GitHub Pages ile güçlendirilmiştir.",
+                toast_email_copied: "E-posta adresi panoya kopyalandı: mehmetpolatmac@gmail.com",
+                form_sending: "Gönderiliyor...",
+                form_success: "Mesajınız başarıyla gönderildi! En kısa sürede dönüş yapacağım.",
+                form_error: "Gönderim sırasında bir hata oluştu. Lütfen doğrudan e-posta gönderin."
+            },
+            en: {
+                nav_overview: "Overview",
+                nav_projects: "Projects",
+                nav_skills: "Skill Matrix",
+                nav_contact: "Contact",
+                nav_cmd: "Commands",
+                nav_cv: "Download CV",
+                status_badge: "Firat University - Software Engineering | Open to Internships & Projects",
+                cmd_hint: "Press Cmd + K for quick command palette",
+                hero_tag: "Full-Stack • Mobile • Artificial Intelligence",
+                hero_greeting: "Hi, I'm",
+                hero_bio: "Software Engineering student at Firat University. From concept to production, I build scalable backend services (NestJS, Prisma, PostgreSQL), modern cross-platform mobile apps (React Native / Expo), and AI-powered intelligent products.",
+                btn_explore: "Explore Case Studies",
+                btn_download_cv: "Dynamic PDF Resume",
+                btn_copy_email: "Copy Email",
+                bento_loc_label: "Location & Academic",
+                bento_uni_title: "Firat University",
+                bento_uni_dept: "Software Engineering",
+                bento_status_key: "Availability",
+                bento_status_val: "Open to Internships & Projects",
+                bento_focus_key: "Primary Focus",
+                bento_remote: "Remote / Hybrid Ready",
+                bento_hire_link: "Get in Touch",
+                bento_stack_label: "Core Tech Stack",
+                bento_stack_title: "Production Technologies",
+                bento_stack_sub: "3 Core Domains",
+                bento_stack_more: "Full Skill Matrix",
+                bento_feat_label: "Spotlight Case Studies",
+                badge_academic: "Academic Paper",
+                bento_phish_sub: "Real-Time Risk Analysis & ML",
+                bento_proj_count: "6+ Real-World Projects",
+                bento_proj_all: "View All →",
+                gh_repos_label: "Repos",
+                gh_prod_label: "Full-Stack",
+                gh_paper_label: "Research",
+                gh_act_label: "Coding & Research Activity",
+                gh_footer_note: "Open-source repositories",
+                gh_profile_link: "GitHub Profile →",
+                proj_eyebrow: "Project Showcase & Case Studies",
+                proj_heading: "Featured Engineering Projects",
+                proj_subheading: "AI, cross-platform mobile, full-stack web, and desktop systems built to solve real-world engineering problems.",
+                filter_all: "All",
+                filter_mobile: "Mobile & Web",
+                filter_ai: "AI & Data",
+                filter_csharp: "C# & Desktop",
+                clozy_type: "Case Study • Mobile & AI",
+                clozy_desc: "Intelligent mobile wardrobe assistant that digitizes user clothing and uses computer vision to recommend daily outfits based on weather, style, and color harmony.",
+                arch_title: "System Architecture & Highlights",
+                clozy_b1: "Google Cloud Vision API: Automated clothing category, color palette, and pattern extraction from photos.",
+                clozy_b2: "NestJS & Prisma ORM: Type-safe modular REST API backed by a relational PostgreSQL schema.",
+                clozy_b3: "Expo (React Native): Smooth camera integration and cross-platform (iOS & Android) native experience.",
+                phish_type: "Academic Research & Artificial Intelligence",
+                phish_badge: "Academic Paper",
+                phish_desc: "Real-time AI risk analysis platform that inspects suspicious URLs, domain characteristics, and page payloads using machine learning to detect phishing attempts proactively.",
+                phish_arch_title: "Research & Technical Contributions",
+                phish_b1: "Real-Time Risk Scoring: URL lexical analysis, SSL/WHOIS inspection, and content feature extraction.",
+                phish_b2: "Academic Paper & Methodology: Classification pipeline engineered for low false-positive rates with experimental validation.",
+                phish_b3: "Explainable AI Report: Transparent risk breakdown explaining why a target link is flagged as malicious.",
+                fintrack_type: "Data Visualization & FinTech AI",
+                fintrack_desc: "Full-stack financial intelligence app that visualizes income, expenses, and investments while providing AI-powered budget optimization and anomaly detection.",
+                fintrack_b1: "Interactive Data Visualization: Category cash-flow charts, trend forecasting lines, and anomaly alerts.",
+                fintrack_b2: "Cloud Sync: Real-time persistence and secure authentication powered by Supabase & PostgreSQL.",
+                urfa_type: "Full-Stack Web & Mobile Platform",
+                urfa_desc: "Regional digital hub connecting local businesses, events, transit, and cultural spots under a fast, mobile-first full-stack web and mobile platform.",
+                urfa_b1: "End-to-End Architecture: RESTful API services, relational database modeling, and responsive frontend.",
+                urfa_b2: "Modern UI/UX: Mobile-first responsive interface with optimized search and location filtering.",
+                cs_type: "C# • .NET • Desktop & Automation",
+                cs_title: "C# Enterprise Automation & Desktop Systems",
+                cs_desc: "Inventory tracking, desktop management suites, and .NET system tools engineered with Object-Oriented Programming (OOP), layered architecture, and SQL Server.",
+                cs_b1: "Layered Architecture & OOP: Service, data access (Entity Framework / ADO.NET), and presentation layers following SOLID.",
+                cs_b2: "Reporting & PDF Engine: Dynamic document generation, automated backups, and role-based access control.",
+                port_type: "Edge-Ready Static Architecture",
+                port_title: "Bento Dev Portfolio & Cmd+K Engine",
+                port_desc: "Zero-build static architecture deployed on Vercel & GitHub Pages featuring a Bento Grid layout, keyboard-first Cmd+K command palette, instant TR/EN i18n, and dynamic PDF CV generator.",
+                port_b1: "Ultra-Fast Delivery: Pure HTML5, Tailwind CSS, and modular Vanilla JS stripped of legacy server overhead.",
+                port_b2: "Developer Experience: Instant client-side language switching and keyboard shortcuts.",
+                link_repo: "Source Code & Architecture",
+                link_research: "Project & Research Details",
+                link_repo_demo: "GitHub Repo & Overview",
+                skills_eyebrow: "Architectural Competencies",
+                skills_heading: "Technical Skill Matrix",
+                skills_subheading: "Grouped by architectural domain and production usage rather than arbitrary percentage bars.",
+                sk_cat1_title: "Backend & Database",
+                sk_cat1_sub: "Scalable APIs & Data Persistence",
+                sk_nestjs_desc: "Modular architecture, Dependency Injection, JWT Auth, REST APIs",
+                sk_prisma_desc: "Type-safe schema design, migrations, and relational query optimization",
+                sk_pg_desc: "Relational data modeling, indexing, and complex SQL queries",
+                sk_supa_desc: "Real-time subscriptions, Row-Level Security (RLS), and cloud storage",
+                sk_cat2_title: "Mobile & Frontend",
+                sk_cat2_sub: "Cross-Platform & Modern UI",
+                sk_rn_desc: "Camera/gallery hardware integration, navigation, and native performance",
+                sk_js_desc: "Async data flows, modular DOM architecture, and type-safe development",
+                sk_tw_desc: "Bento Grid systems, dark mode theming, and responsive design",
+                sk_viz_title: "Data Visualization & Dashboards",
+                sk_viz_desc: "Real-time interactive charts for financial and analytical metrics",
+                sk_cat3_title: "Desktop, AI & Systems",
+                sk_cat3_sub: "Machine Learning, OOP & DevOps",
+                sk_py_desc: "PhishGuard ML pipeline, data processing, Google Cloud Vision API",
+                sk_cs_desc: "Object-Oriented Programming (OOP), desktop automation, algorithms",
+                sk_docker_desc: "Containerization, reproducible dev environments, and Linux shell",
+                sk_git_desc: "Version control, CI/CD workflows, and edge cloud deployments",
+                contact_eyebrow: "Contact & Collaboration",
+                contact_heading: "Let's Build Together",
+                contact_desc: "Reach out via the serverless form or direct email for internships, freelance projects, academic research collaborations, or technical inquiries.",
+                contact_uni_label: "University",
+                contact_uni_val: "Firat University — Software Engineering",
+                cv_box_badge: "Updated Resume (TR / EN)",
+                cv_box_desc: "View or download my printable PDF resume containing all case studies, education, and technical skill matrix with a single click.",
+                cv_btn_download: "Download PDF CV",
+                cv_btn_preview: "View Web Version",
+                form_title: "Send a Direct Message",
+                form_subtitle: "Powered by Formspree serverless delivery — your message arrives directly in my inbox.",
+                form_name_label: "Full Name",
+                form_email_label: "Email Address",
+                form_subject_label: "Subject",
+                form_msg_label: "Message",
+                form_secure: "SSL & Serverless Direct Delivery",
+                form_submit: "Send Message",
+                footer_rights: "All rights reserved. Powered by Vercel & GitHub Pages.",
+                toast_email_copied: "Email copied to clipboard: mehmetpolatmac@gmail.com",
+                form_sending: "Sending...",
+                form_success: "Your message has been sent! I'll get back to you soon.",
+                form_error: "An error occurred while sending. Please email me directly."
+            }
+        };
+
+        let currentLang = localStorage.getItem('polat_lang') || 'tr';
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('polat_lang', lang);
+            document.documentElement.lang = lang;
+
+            const dict = translations[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            // Highlight active language in toggle button
+            const trSpan = document.getElementById('lang-ind-tr');
+            const enSpan = document.getElementById('lang-ind-en');
+            if (trSpan && enSpan) {
+                if (lang === 'tr') {
+                    trSpan.className = 'text-blue-600 dark:text-blue-400 font-bold';
+                    enSpan.className = 'text-slate-400 font-normal';
+                } else {
+                    enSpan.className = 'text-blue-600 dark:text-blue-400 font-bold';
+                    trSpan.className = 'text-slate-400 font-normal';
+                }
+            }
+
+            // Update form placeholders dynamically
+            const nameInput = document.getElementById('input-name');
+            const subjInput = document.getElementById('input-subject');
+            const msgInput = document.getElementById('input-message');
+            const cmdInput = document.getElementById('cmd-input');
+            if (lang === 'en') {
+                if (nameInput) nameInput.placeholder = "John Doe";
+                if (subjInput) subjInput.placeholder = "Internship / Project Proposal / Collaboration";
+                if (msgInput) msgInput.placeholder = "Hello Mehmet Polat, ...";
+                if (cmdInput) cmdInput.placeholder = "Type a command or search... (e.g. Clozy, CV, Email, Theme, Lang)";
+            } else {
+                if (nameInput) nameInput.placeholder = "Mehmet Polat";
+                if (subjInput) subjInput.placeholder = "Proje Teklifi / Staj / İş Birliği";
+                if (msgInput) msgInput.placeholder = "Merhaba Mehmet Polat, ...";
+                if (cmdInput) cmdInput.placeholder = "Komut yazın veya arayın... (örn: Clozy, CV, E-posta, Tema, Dil)";
+            }
+
+            renderCmdItems(cmdInput ? cmdInput.value : '');
+        }
+
+        function toggleLanguage() {
+            const next = currentLang === 'tr' ? 'en' : 'tr';
+            applyLanguage(next);
+            showToast(next === 'tr' ? 'Dil Türkçe olarak değiştirildi' : 'Language switched to English');
+        }
+
+        /* ----------------------------------------------------
+           2. THEME TOGGLE (DARK #0B1120 / LIGHT)
+        ---------------------------------------------------- */
+        function updateThemeIcon() {
+            const icon = document.getElementById('theme-icon');
+            if (!icon) return;
+            const isDark = document.documentElement.classList.contains('dark');
+            icon.className = isDark ? 'fas fa-sun text-amber-400' : 'fas fa-moon text-slate-700';
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isDark = html.classList.toggle('dark');
+            localStorage.setItem('polat_theme', isDark ? 'dark' : 'light');
+            updateThemeIcon();
+            showToast(isDark
+                ? (currentLang === 'tr' ? 'Karanlık tema (#0B1120) aktif' : 'Dark theme (#0B1120) enabled')
+                : (currentLang === 'tr' ? 'Aydınlık tema aktif' : 'Light theme enabled'));
+        }
+
+        /* ----------------------------------------------------
+           3. PROJECT CATEGORY FILTERING
+        ---------------------------------------------------- */
+        function filterProjects(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                const isMatch = btn.getAttribute('data-filter') === category;
+                if (isMatch) {
+                    btn.className = 'filter-btn active-filter px-4 py-2 rounded-xl text-xs font-semibold transition bg-blue-600 text-white shadow-md shadow-blue-600/25';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition bg-slate-200/80 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700';
+                }
+            });
+
+            const items = document.querySelectorAll('.project-item');
+            items.forEach(item => {
+                const cats = (item.getAttribute('data-categories') || '').split(' ');
+                if (category === 'all' || cats.includes(category)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        /* ----------------------------------------------------
+           4. CLIPBOARD & TOAST HELPER
+        ---------------------------------------------------- */
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const text = document.getElementById('toast-text');
+            if (!toast || !text) return;
+            text.textContent = message;
+            toast.classList.remove('translate-y-12', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-12', 'opacity-0');
+            }, 2800);
+        }
+
+        function copyEmail() {
+            const email = 'mehmetpolatmac@gmail.com';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email);
+            } else {
+                const temp = document.createElement('input');
+                temp.value = email;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+            }
+            showToast(translations[currentLang].toast_email_copied);
+        }
+
+        /* ----------------------------------------------------
+           5. INTERACTIVE COMMAND PALETTE (Cmd + K / Ctrl + K)
+        ---------------------------------------------------- */
+        let selectedCmdIndex = 0;
+        let filteredCommands = [];
+
+        function getCommands() {
+            const isTr = currentLang === 'tr';
+            return [
+                {
+                    icon: 'fas fa-shirt text-indigo-400',
+                    title: isTr ? 'Proje: Clozy (AI Gardırop & Kombin Asistanı)' : 'Project: Clozy (AI Wardrobe Assistant)',
+                    tag: 'Case Study',
+                    action: () => { filterProjects('all'); location.hash = '#projects'; }
+                },
+                {
+                    icon: 'fas fa-shield-halved text-emerald-400',
+                    title: isTr ? 'Proje: PhishGuard AI (Oltalama Tespiti & Bildiri)' : 'Project: PhishGuard AI (Phishing Detection Paper)',
+                    tag: 'AI & Research',
+                    action: () => { filterProjects('ai'); location.hash = '#projects'; }
+                },
+                {
+                    icon: 'fas fa-chart-pie text-amber-400',
+                    title: isTr ? 'Proje: FinTrack AI & Urfa-Link' : 'Project: FinTrack AI & Urfa-Link',
+                    tag: 'Full-Stack',
+                    action: () => { filterProjects('mobile-web'); location.hash = '#projects'; }
+                },
+                {
+                    icon: 'fas fa-file-pdf text-red-400',
+                    title: isTr ? 'CV İndir / PDF Özgeçmişi Aç' : 'Download CV / Open PDF Resume',
+                    tag: 'PDF',
+                    action: () => { window.open('cv.html?print=1', '_blank'); }
+                },
+                {
+                    icon: 'far fa-copy text-blue-400',
+                    title: isTr ? 'E-posta Adresini Kopyala (mehmetpolatmac@gmail.com)' : 'Copy Email Address (mehmetpolatmac@gmail.com)',
+                    tag: 'Copy',
+                    action: () => { copyEmail(); }
+                },
+                {
+                    icon: 'fas fa-layer-group text-cyan-400',
+                    title: isTr ? 'Teknik Yetenek Matrisine Git' : 'Jump to Technical Skill Matrix',
+                    tag: 'Section',
+                    action: () => { location.hash = '#skills'; }
+                },
+                {
+                    icon: 'fas fa-paper-plane text-blue-500',
+                    title: isTr ? 'İletişim Formuna Git' : 'Jump to Contact Form',
+                    tag: 'Contact',
+                    action: () => { location.hash = '#contact'; }
+                },
+                {
+                    icon: 'fas fa-language text-purple-400',
+                    title: isTr ? 'Dili İngilizceye Çevir (Switch to EN)' : 'Switch Language to Turkish (TR)',
+                    tag: 'TR | EN',
+                    action: () => { toggleLanguage(); }
+                },
+                {
+                    icon: 'fas fa-circle-half-stroke text-amber-400',
+                    title: isTr ? 'Temayı Değiştir (Dark / Light Mode)' : 'Toggle Theme (Dark / Light Mode)',
+                    tag: 'Theme',
+                    action: () => { toggleTheme(); }
+                },
+                {
+                    icon: 'fab fa-github text-slate-400',
+                    title: isTr ? 'GitHub Profilini Aç (@5510-RGB)' : 'Open GitHub Profile (@5510-RGB)',
+                    tag: 'External',
+                    action: () => { window.open('https://github.com/5510-RGB', '_blank'); }
+                }
+            ];
+        }
+
+        function renderCmdItems(query = '') {
+            const listEl = document.getElementById('cmd-list');
+            if (!listEl) return;
+            const q = query.trim().toLowerCase();
+            const all = getCommands();
+            filteredCommands = all.filter(c => c.title.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q));
+
+            if (selectedCmdIndex >= filteredCommands.length) {
+                selectedCmdIndex = 0;
+            }
+
+            if (filteredCommands.length === 0) {
+                listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">${currentLang === 'tr' ? 'Eşleşen komut bulunamadı.' : 'No matching commands found.'}</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filteredCommands.map((cmd, idx) => {
+                const activeClass = idx === selectedCmdIndex
+                    ? 'bg-blue-600/15 dark:bg-blue-500/20 text-blue-600 dark:text-blue-300 border-blue-500/30'
+                    : 'hover:bg-slate-100 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-200 border-transparent';
+                return `
+                    <button type="button" onclick="runCmd(${idx})" onmouseenter="hoverCmd(${idx})"
+                        class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border transition text-left ${activeClass}">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <i class="${cmd.icon} w-5 text-center"></i>
+                            <span class="font-medium truncate">${cmd.title}</span>
+                        </div>
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 shrink-0 ml-2">${cmd.tag}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function hoverCmd(idx) {
+            selectedCmdIndex = idx;
+            const input = document.getElementById('cmd-input');
+            renderCmdItems(input ? input.value : '');
+        }
+
+        function runCmd(idx) {
+            const cmd = filteredCommands[idx];
+            if (cmd) {
+                closeCmdPalette();
+                cmd.action();
+            }
+        }
+
+        function openCmdPalette() {
+            const modal = document.getElementById('cmd-modal');
+            const input = document.getElementById('cmd-input');
+            if (!modal) return;
+            modal.classList.remove('hidden-modal');
+            modal.classList.add('active-modal');
+            selectedCmdIndex = 0;
+            if (input) {
+                input.value = '';
+                renderCmdItems('');
+                setTimeout(() => input.focus(), 40);
+            }
+        }
+
+        function closeCmdPalette() {
+            const modal = document.getElementById('cmd-modal');
+            if (!modal) return;
+            modal.classList.remove('active-modal');
+            modal.classList.add('hidden-modal');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('cmd-modal');
+            const isOpen = modal && modal.classList.contains('active-modal');
+
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                if (isOpen) closeCmdPalette();
+                else openCmdPalette();
+                return;
+            }
+
+            if (!isOpen) return;
+
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                closeCmdPalette();
+            } else if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                if (filteredCommands.length > 0) {
+                    selectedCmdIndex = (selectedCmdIndex + 1) % filteredCommands.length;
+                    renderCmdItems(document.getElementById('cmd-input').value);
+                }
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (filteredCommands.length > 0) {
+                    selectedCmdIndex = (selectedCmdIndex - 1 + filteredCommands.length) % filteredCommands.length;
+                    renderCmdItems(document.getElementById('cmd-input').value);
+                }
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                runCmd(selectedCmdIndex);
+            }
+        });
+
+        /* ----------------------------------------------------
+           6. SCROLL REVEAL, CLOCK, GITHUB API & CONTACT FORM
+        ---------------------------------------------------- */
+        document.addEventListener('DOMContentLoaded', () => {
+            updateThemeIcon();
+            applyLanguage(currentLang);
+
+            // Command palette search listener
+            const cmdInput = document.getElementById('cmd-input');
+            if (cmdInput) {
+                cmdInput.addEventListener('input', (e) => {
+                    selectedCmdIndex = 0;
+                    renderCmdItems(e.target.value);
+                });
+            }
+
+            // IntersectionObserver for smooth scroll reveal
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // Live Local Clock (Turkey GMT+3)
+            function updateClock() {
+                const el = document.getElementById('local-clock');
+                if (!el) return;
+                try {
+                    const now = new Date();
+                    const timeStr = now.toLocaleTimeString('tr-TR', {
+                        timeZone: 'Europe/Istanbul',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                    el.textContent = `${timeStr} (GMT+3)`;
+                } catch (e) {
+                    el.textContent = 'GMT+3';
+                }
+            }
+            updateClock();
+            setInterval(updateClock, 30000);
+
+            // Fetch real GitHub public repo count smoothly
+            fetch('https://api.github.com/users/5510-RGB')
+                .then(r => r.ok ? r.json() : null)
+                .then(data => {
+                    if (data && typeof data.public_repos === 'number') {
+                        const repoEl = document.getElementById('gh-repos');
+                        if (repoEl) repoEl.textContent = data.public_repos;
+                    }
+                })
+                .catch(() => {});
+
+            // Serverless Formspree AJAX handler
+            const form = document.getElementById('contact-form');
+            const feedback = document.getElementById('form-feedback');
+            const submitBtn = document.getElementById('submit-btn');
+
+            if (form) {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const dict = translations[currentLang];
+                    if (submitBtn) submitBtn.disabled = true;
+
+                    try {
+                        const res = await fetch(form.action, {
+                            method: 'POST',
+                            body: new FormData(form),
+                            headers: { 'Accept': 'application/json' }
+                        });
+                        if (res.ok) {
+                            form.reset();
+                            if (feedback) {
+                                feedback.className = 'mt-4 p-4 rounded-2xl text-sm font-medium bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 block';
+                                feedback.textContent = dict.form_success;
+                            }
+                            showToast(dict.form_success);
+                        } else {
+                            if (feedback) {
+                                feedback.className = 'mt-4 p-4 rounded-2xl text-sm font-medium bg-rose-500/10 border border-rose-500/30 text-rose-500 block';
+                                feedback.textContent = dict.form_error;
+                            }
+                        }
+                    } catch (err) {
+                        if (feedback) {
+                            feedback.className = 'mt-4 p-4 rounded-2xl text-sm font-medium bg-rose-500/10 border border-rose-500/30 text-rose-500 block';
+                            feedback.textContent = dict.form_error;
+                        }
+                    } finally {
+                        if (submitBtn) submitBtn.disabled = false;
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
